@@ -1,0 +1,4262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SleekmenLaundry Services | Premium Laundry in Nigeria</title>
+    <meta name="description" content="Nigeria's premier laundry and dry cleaning service. Professional, reliable, and affordable laundry solutions for homes and businesses.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1E40AF;
+            --primary-light: #3B82F6;
+            --primary-dark: #1E3A8A;
+            --secondary: #1E3A8A;
+            --accent: #60A5FA;
+            --bg-light: #F8FAFC;
+            --bg-dark: #0F172A;
+            --text-primary: #1E293B;
+            --text-light: #64748B;
+            --success: #10B981;
+            --highlight: #38BDF8;
+            --white: #FFFFFF;
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+            --shadow-glow: 0 0 40px rgba(30, 64, 175, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-primary);
+            background: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.4s ease;
+        }
+
+        .nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            padding: 12px 0;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled .logo {
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: white;
+            border-radius: 8px;
+            padding: 4px;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: var(--white);
+            stroke-width: 2;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav.scrolled .nav-links a {
+            color: var(--text-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white) !important;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .mobile-toggle span {
+            width: 28px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled .mobile-toggle span {
+            background: var(--text-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--bg-dark) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-carousel {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="80" r="15" fill="rgba(255,255,255,0.03)"/><circle cx="80" cy="20" r="25" fill="rgba(255,255,255,0.02)"/><circle cx="60" cy="60" r="10" fill="rgba(255,255,255,0.04)"/></svg>');
+            background-size: 200px 200px;
+            animation: bgFloat 20s linear infinite;
+        }
+
+        @keyframes bgFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-200px); }
+        }
+
+        .hero-slide-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.85) 0%, rgba(15, 23, 42, 0.9) 100%);
+        }
+
+        .hero-carousel-dots {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: var(--accent);
+            transform: scale(1.2);
+        }
+
+        .bubbles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), rgba(30,64,175,0.2));
+            animation: bubbleRise linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes bubbleRise {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-110vh) translateX(100px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease forwards 0.3s;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 72px);
+            color: var(--white);
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .hero h1 .word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: wordReveal 0.8s ease forwards;
+        }
+
+        @keyframes wordReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 40px;
+            max-width: 600px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards 0.8s;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards 1s;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent) 100%);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+            border-color: var(--white);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.6);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 1.2s;
+        }
+
+        .scroll-indicator {
+            width: 24px;
+            height: 40px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .scroll-indicator::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 2px;
+            animation: scrollBounce 2s ease infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            50% { transform: translateX(-50%) translateY(10px); opacity: 0.3; }
+        }
+
+        /* Services Section */
+        .services-section {
+            background: var(--white);
+            position: relative;
+        }
+        .section {
+            padding: 120px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 64px;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .section-label::before,
+        .section-label::after {
+            content: '';
+            width: 24px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 48px);
+            color: var(--secondary);
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            font-size: 18px;
+            color: var(--text-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, auto);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .service-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-card.featured {
+            grid-column: span 2;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+        }
+
+        .service-card.featured .service-icon {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .service-card.featured .service-icon svg {
+            stroke: var(--white);
+        }
+
+        .service-card.featured .service-title,
+        .service-card.featured .service-desc {
+            color: var(--white);
+        }
+
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, rgba(30,64,175,0.1) 0%, rgba(59,130,246,0.1) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--primary);
+            stroke-width: 2;
+            fill: none;
+            transition: all 0.4s ease;
+        }
+
+        .service-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--secondary);
+            margin-bottom: 12px;
+            transition: color 0.3s ease;
+        }
+
+        .service-desc {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+            transition: color 0.3s ease;
+        }
+
+        /* Services Page Hero */
+        .services-page-hero {
+            padding: 120px 0 60px;
+            background: linear-gradient(180deg, var(--bg-light) 0%, var(--white) 100%);
+        }
+
+        /* Service Feature Blocks */
+        .service-feature-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            padding: 60px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .service-feature-block.reverse {
+            direction: rtl;
+        }
+
+        .service-feature-block.reverse > * {
+            direction: ltr;
+        }
+
+        .service-feature-content {
+            padding: 20px;
+        }
+
+        .service-feature-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .service-feature-icon svg {
+            width: 36px;
+            height: 36px;
+            stroke: var(--white);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .delivery-icon {
+            background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+        }
+
+        .deep-clean-icon {
+            background: linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%);
+        }
+
+        .delivery-bike {
+            position: absolute;
+            bottom: -8px;
+            right: -16px;
+            animation: bikeMove 1.5s ease-in-out infinite;
+        }
+
+        .bike-animation {
+            width: 48px;
+            height: 24px;
+            color: #059669;
+        }
+
+        @keyframes bikeMove {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+
+        .service-feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--secondary);
+            margin-bottom: 16px;
+        }
+
+        .service-feature-desc {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .service-feature-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .service-feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-primary);
+            background: var(--bg-light);
+            padding: 8px 16px;
+            border-radius: 50px;
+        }
+
+        .service-feature-list li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .service-feature-image {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-feature-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        /* Delivery Animation Container */
+        .delivery-animation-container {
+            position: relative;
+        }
+
+        .delivery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.2) 0%, rgba(16, 185, 129, 0.1) 100%);
+        }
+
+        .bike-marker {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: bikePulse 1s ease-in-out infinite;
+        }
+
+        .bike-marker svg {
+            width: 48px;
+            height: 48px;
+            filter: drop-shadow(0 4px 12px rgba(5, 150, 105, 0.5));
+        }
+
+        @keyframes bikePulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        /* Before/After Slider */
+        .before-after {
+            position: relative;
+        }
+
+        .before-after-slider {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+        }
+
+        .before-image,
+        .after-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .before-image img,
+        .after-image img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .before-image .label,
+        .after-image .label {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .before-image .label {
+            background: #EF4444;
+        }
+
+        .after-image .label {
+            background: var(--success);
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 80px 0;
+            background: var(--white);
+            margin: 40px 0;
+            border-radius: 24px;
+        }
+
+        .products-section .section-header {
+            margin-bottom: 40px;
+        }
+
+        /* Cleaning Slideshow */
+        .cleaning-slideshow {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto 40px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .slideshow-container {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .slideshow-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            z-index: 1;
+            transition: opacity 0.8s ease;
+        }
+
+        .slideshow-slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .slideshow-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slideshow-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px 30px 30px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: var(--white);
+        }
+
+        .slideshow-overlay h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .slideshow-overlay p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .slideshow-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px 0;
+        }
+
+        .slideshow-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--text-light);
+            opacity: 0.4;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slideshow-dot.active {
+            background: var(--primary);
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .slideshow-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .slideshow-thumb {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .slideshow-thumb:hover {
+            opacity: 0.9;
+        }
+
+        .slideshow-thumb.active {
+            opacity: 1;
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .slideshow-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Products Grid - Fallback */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            height: 160px;
+            overflow: hidden;
+            background: var(--bg-light);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--secondary);
+            padding: 16px 16px 8px;
+        }
+
+        .product-card p {
+            font-size: 14px;
+            color: var(--text-light);
+            padding: 0 16px;
+        }
+
+        .product-price {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            padding: 12px 16px 16px;
+        }
+
+        .products-note {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 32px;
+        }
+
+        /* Express Banner */
+        .express-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 24px;
+            padding: 40px 48px;
+            margin: 60px 0;
+            color: var(--white);
+        }
+
+        .express-banner-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .express-banner-content p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .express-banner .btn {
+            background: var(--success);
+            white-space: nowrap;
+        }
+
+        .express-banner .btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-main {
+            width: 100%;
+            height: 500px;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .about-image-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image-main::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 3px solid var(--accent);
+            border-radius: 24px;
+            transform: translate(20px, 20px);
+            z-index: -1;
+        }
+
+        .about-float {
+            position: absolute;
+            background: var(--white);
+            padding: 20px 28px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .about-float-1 {
+            top: 40px;
+            right: -30px;
+            animation-delay: 0s;
+        }
+
+        .about-float-2 {
+            bottom: 40px;
+            left: -30px;
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .float-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .float-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--white);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .float-text h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .float-text p {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .about-content {
+            padding-right: 40px;
+        }
+
+        .about-content .section-label {
+            justify-content: flex-start;
+        }
+
+        .about-content .section-title {
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .about-text {
+            font-size: 17px;
+            color: var(--text-light);
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 24px;
+            background: var(--bg-light);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            background: var(--primary);
+        }
+
+        .stat-item:hover .stat-number,
+        .stat-item:hover .stat-label {
+            color: var(--white);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--primary);
+            transition: color 0.3s ease;
+        }
+
+        .stat-number .suffix {
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        /* Process Section */
+        .process {
+            background: var(--bg-light);
+            position: relative;
+        }
+
+        .process-timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            padding-top: 60px;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+            border-radius: 2px;
+        }
+
+        .process-line-progress {
+            position: absolute;
+            top: 0;
+            left: 10%;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+            width: 0;
+            transition: width 1s ease;
+        }
+
+        .process-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            padding: 0 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .process-step.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--white);
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            position: relative;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+
+        .process-step:hover .step-number {
+            background: var(--primary);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--white);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+        }
+
+        .process-step:hover .step-icon {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .step-icon svg {
+            width: 36px;
+            height: 36px;
+            stroke: var(--primary);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .step-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--secondary);
+            margin-bottom: 12px;
+        }
+
+        .step-desc {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(96,165,250,0.15) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .testimonials .section-label,
+        .testimonials .section-title {
+            color: var(--white);
+        }
+
+        .testimonials .section-label::before,
+        .testimonials .section-label::after {
+            background: var(--accent);
+        }
+
+        .testimonials .section-desc {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .testimonial-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-slide {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .testimonial-slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cursor utilities */
+        .cursor-pointer {
+            cursor: pointer;
+        }
+
+        .testimonial-quote {
+            position: relative;
+            padding: 40px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .quote-mark {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-family: 'Playfair Display', serif;
+            font-size: 120px;
+            color: var(--accent);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 500;
+            color: var(--white);
+            line-height: 1.7;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .quote-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            overflow: hidden;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .author-info p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .testimonial-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--accent);
+            transform: scale(1.2);
+        }
+
+        /* Pricing */
+        .pricing {
+            background: var(--white);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--bg-light);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .pricing-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pricing-card.popular {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.popular.visible {
+            transform: scale(1.05);
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: var(--white);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pricing-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, rgba(13,92,76,0.1) 0%, rgba(16,185,129,0.1) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .pricing-card.popular .pricing-icon {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .pricing-icon svg {
+            width: 36px;
+            height: 36px;
+            stroke: var(--primary);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .pricing-card.popular .pricing-icon svg {
+            stroke: var(--white);
+        }
+
+        .pricing-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .pricing-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .pricing-card.popular .pricing-desc {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .pricing-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .pricing-card.popular .pricing-price {
+            color: var(--white);
+        }
+
+        .pricing-price .currency {
+            font-size: 24px;
+            vertical-align: super;
+        }
+
+        .pricing-period {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 32px;
+        }
+
+        .pricing-card.popular .pricing-period {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 32px;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .pricing-card.popular .pricing-features li {
+            border-color: rgba(255,255,255,0.1);
+            color: var(--white);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-check {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-check svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--white);
+            stroke-width: 3;
+        }
+
+        .pricing-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .pricing-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .pricing-card.popular .pricing-btn {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--secondary);
+        }
+
+        .pricing-card.popular .pricing-btn:hover {
+            background: var(--white);
+            border-color: var(--white);
+        }
+
+        /* CTA / Contact */
+        .cta {
+            background: var(--bg-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .cta-content h2 {
+            font-size: clamp(32px, 4vw, 48px);
+            margin-bottom: 24px;
+        }
+
+        .cta-content p {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        .cta-features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .cta-feature {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .cta-feature-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .cta-feature-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--white);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .cta-feature h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 4px;
+        }
+
+        .cta-feature p {
+            font-size: 14px;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #25D366;
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--white);
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 48px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .form-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: var(--bg-light);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.1);
+            background: var(--white);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .submit-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--bg-light);
+        }
+
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            border: 2px solid #E2E8F0;
+            background: var(--white);
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .gallery-item.hidden {
+            display: none;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .gallery-image {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-image img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.9) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-category {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            align-self: flex-start;
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .gallery-desc {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Before/After Comparison Slider */
+        .gallery-comparison {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 48px;
+            margin-bottom: 60px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .comparison-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            text-align: center;
+            color: var(--secondary);
+            margin-bottom: 32px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .comparison-item {
+            text-align: center;
+        }
+
+        .comparison-slider {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 16px;
+            cursor: ew-resize;
+        }
+
+        .comparison-image {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .comparison-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .comparison-image.after {
+            clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+        }
+
+        .comparison-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .comparison-handle svg {
+            width: 20px;
+            height: 20px;
+            color: var(--primary);
+        }
+
+        .comparison-label {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        /* Gallery CTA */
+        .gallery-cta {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 24px;
+            color: var(--white);
+        }
+
+        .gallery-cta p {
+            font-size: 18px;
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+
+        .gallery-cta .btn {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .gallery-cta .btn:hover {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary);
+            padding: 80px 0 40px;
+            position: relative;
+        }
+
+        .footer-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--primary) 0px,
+                var(--primary) 40px,
+                var(--accent) 40px,
+                var(--accent) 80px
+            );
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.6);
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--white);
+        }
+
+        .footer-col h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 24px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-hours {
+            font-size: 15px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .footer-hours li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-hours li:last-child {
+            border-bottom: none;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.4);
+            font-size: 14px;
+        }
+
+        .footer-bottom span {
+            color: var(--accent);
+        }
+
+        /* Mobile Navigation */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: var(--white);
+            z-index: 2000;
+            padding: 100px 40px 40px;
+            transition: right 0.4s ease;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.2);
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            background: var(--bg-light);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-close svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-primary);
+            stroke-width: 2;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: 8px;
+        }
+
+        .mobile-nav-links a {
+            display: block;
+            padding: 16px 0;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 500;
+            border-bottom: 1px solid #E2E8F0;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-links a:hover {
+            color: var(--primary);
+            padding-left: 12px;
+        }
+
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .mobile-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Animations for scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .service-card.featured {
+                grid-column: span 2;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .about-content {
+                padding-right: 0;
+                order: -1;
+            }
+
+            .process-timeline {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .process-timeline::before {
+                display: none;
+            }
+
+            .process-line-progress {
+                display: none;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .pricing-card.popular {
+                transform: none;
+                order: -1;
+            }
+
+            .pricing-card.popular:hover {
+                transform: translateY(-10px);
+            }
+
+            .cta-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .service-feature-block {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .service-feature-block.reverse {
+                direction: ltr;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .express-banner {
+                flex-direction: column;
+                text-align: center;
+                gap: 24px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 80px 0;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-subtitle {
+                font-size: 17px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card.featured {
+                grid-column: span 1;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image-main {
+                height: 350px;
+            }
+
+            .about-float {
+                display: none;
+            }
+
+            .quote-text {
+                font-size: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .services-page-hero {
+                padding: 100px 0 40px;
+            }
+
+            .service-feature-block {
+                padding: 40px 0;
+            }
+
+            .service-feature-title {
+                font-size: 24px;
+            }
+
+            .service-feature-image img {
+                height: 250px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .before-after-slider {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-filters {
+                gap: 8px;
+            }
+
+            .filter-btn {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+
+            .gallery-comparison {
+                padding: 32px 24px;
+            }
+
+            .comparison-slider {
+                height: 200px;
+            }
+
+            /* Pricing Mobile */
+            .pricing-section {
+                padding: 20px 0 40px;
+            }
+
+            .pricing-tabs {
+                flex-wrap: wrap;
+                gap: 6px;
+                padding: 20px 0 16px;
+            }
+
+            .tab-btn {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+
+            .table-header, .table-row {
+                padding: 12px 16px;
+            }
+
+            .item-price {
+                font-size: 15px;
+            }
+
+            /* Contact Form Mobile */
+            .contact-form {
+                padding: 24px;
+            }
+
+            .form-title {
+                font-size: 22px;
+            }
+
+            /* Cleaning Slideshow Mobile */
+            .slideshow-container {
+                height: 250px;
+            }
+
+            .slideshow-overlay h4 {
+                font-size: 18px;
+            }
+
+            .slideshow-overlay p {
+                font-size: 13px;
+            }
+
+            .slideshow-thumbnails {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+
+            .slideshow-thumb {
+                border-radius: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero-subtitle {
+                font-size: 15px;
+            }
+
+            .section {
+                padding: 50px 0;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .section-desc {
+                font-size: 14px;
+            }
+
+            .service-card {
+                padding: 20px;
+            }
+
+            .service-feature-block {
+                padding: 24px 0;
+            }
+
+            .service-feature-title {
+                font-size: 20px;
+            }
+
+            .service-feature-desc {
+                font-size: 14px;
+            }
+
+            .service-feature-image img {
+                height: 200px;
+            }
+
+            .stat-number {
+                font-size: 28px;
+            }
+
+            .stat-label {
+                font-size: 13px;
+            }
+
+            .step-icon {
+                width: 50px;
+                height: 50px;
+            }
+
+            .step-icon svg {
+                width: 24px;
+                height: 24px;
+            }
+
+            .step-title {
+                font-size: 16px;
+            }
+
+            .step-desc {
+                font-size: 13px;
+            }
+
+            .quote-text {
+                font-size: 16px;
+            }
+
+            .author-avatar {
+                width: 48px;
+                height: 48px;
+            }
+
+            .cta-content h2 {
+                font-size: 24px;
+            }
+
+            .cta-feature h4 {
+                font-size: 14px;
+            }
+
+            .cta-feature p {
+                font-size: 13px;
+            }
+
+            .contact-form {
+                padding: 20px;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 12px 14px;
+                font-size: 14px;
+            }
+
+            .slideshow-container {
+                height: 200px;
+            }
+
+            .slideshow-overlay {
+                padding: 20px 16px 16px;
+            }
+
+            .slideshow-overlay h4 {
+                font-size: 16px;
+            }
+
+            .slideshow-overlay p {
+                font-size: 12px;
+            }
+
+            .slideshow-thumbnails {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+            }
+
+            .footer-grid {
+                gap: 30px;
+            }
+        }
+
+        /* Pricing Page Styles */
+        .pricing-page {
+            background: var(--white);
+        }
+
+        .pricing-search-box {
+            max-width: 500px;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-light);
+            border-radius: 50px;
+            padding: 4px 24px;
+        }
+
+        .pricing-search-box svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--text-light);
+            flex-shrink: 0;
+        }
+
+        .pricing-search-box input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 14px 0;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .pricing-search-box input::placeholder {
+            color: var(--text-light);
+        }
+
+        .pricing-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .pricing-tabs .tab-btn {
+            padding: 12px 24px;
+            border: 2px solid #E2E8F0;
+            background: var(--white);
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-tabs .tab-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .pricing-tabs .tab-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+
+        .pricing-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pricing-category {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .pricing-category.active {
+            display: block;
+        }
+
+        .pricing-table {
+            background: var(--bg-light);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 1fr 120px;
+            padding: 14px 20px;
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 1fr 120px;
+            padding: 14px 20px;
+            border-bottom: 1px solid #E2E8F0;
+            transition: background 0.2s ease;
+        }
+
+        .table-row:hover {
+            background: var(--white);
+        }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--primary);
+            text-align: right;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="container nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <img src="logo.jpeg" alt="Sleekmen Laundry Logo">
+                </div>
+                <span class="logo-text">Sleekmen<span>Laundry</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact" class="nav-cta">Book Now</a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="mobileClose">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M18 6L6 18M6 6l12 12" stroke="currentColor"/>
+            </svg>
+        </button>
+        <ul class="mobile-nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-carousel">
+            <div class="hero-slide active" data-type="bubbles">
+                <div class="hero-bg"></div>
+                <div class="bubbles" id="bubbles"></div>
+            </div>
+            <div class="hero-slide" data-type="laundry">
+                <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=1920&q=80" alt="Professional laundry service" class="hero-slide-image">
+                <div class="hero-slide-overlay"></div>
+            </div>
+            <div class="hero-slide" data-type="office">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80" alt="Clean office space" class="hero-slide-image">
+                <div class="hero-slide-overlay"></div>
+            </div>
+        </div>
+        <div class="hero-carousel-dots">
+            <span class="carousel-dot active" data-index="0"></span>
+            <span class="carousel-dot" data-index="1"></span>
+            <span class="carousel-dot" data-index="2"></span>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <span></span> Premium Nigerian Laundry Service
+            </div>
+            <h1 id="heroTitle">
+                <span class="word" style="animation-delay: 0.1s">Fresh,</span>
+                <span class="word" style="animation-delay: 0.2s">Clean</span>
+                <span class="word" style="animation-delay: 0.3s">&</span>
+                <span class="word" style="animation-delay: 0.4s">Professional</span>
+                <span class="word" style="animation-delay: 0.5s">—</span>
+                <span class="word" style="animation-delay: 0.6s">Every</span>
+                <span class="word" style="animation-delay: 0.7s">Time</span>
+            </h1>
+            <p class="hero-subtitle">
+                Nigeria's premier laundry and dry cleaning service. We transform your garments with care, precision, and the warmth of Nigerian hospitality.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">
+                    Book a Pickup
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#services" class="btn btn-secondary">
+                    Our Services
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <div class="scroll-indicator"></div>
+            Scroll to explore
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="services-page-hero">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">What We Offer</span>
+                    <h2 class="section-title">Our Premium Services</h2>
+                    <p class="section-desc">From laundry to deep cleaning, we've got you covered with professional services tailored for Nigerian homes and businesses.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Dry Cleaning Full Service -->
+            <div class="service-feature-block reveal" data-delay="0">
+                <div class="service-feature-content">
+                    <div class="service-feature-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-feature-title">Dry Cleaning — Full Service</h3>
+                    <p class="service-feature-desc">Our comprehensive dry cleaning service covers everything from delicate fabrics to formal wear. We pick up, clean, press, and deliver your garments looking pristine. Perfect for suits, gowns, corporate attire, and treasured pieces that deserve expert care.</p>
+                    <ul class="service-feature-list">
+                        <li>Professional stain treatment</li>
+                        <li>Premium pressing & folding</li>
+                        <li>Eco-friendly cleaning solutions</li>
+                        <li>Pickup & delivery included</li>
+                    </ul>
+                </div>
+                <div class="service-feature-image">
+                    <img src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=600&q=80" alt="Professional dry cleaning" loading="lazy">
+                </div>
+            </div>
+
+            <!-- Swift Delivery with Bike Animation -->
+            <div class="service-feature-block reverse reveal" data-delay="100">
+                <div class="service-feature-content">
+                    <div class="service-feature-icon delivery-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        <div class="delivery-bike">
+                            <svg viewBox="0 0 64 32" class="bike-animation">
+                                <circle cx="12" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="52" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 24L20 12L32 8L52 12" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <path d="M20 12L28 12" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="28" cy="8" r="3" fill="currentColor"/>
+                                <path d="M32 8L36 16L44 16" fill="none" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="service-feature-title">Swift Delivery</h3>
+                    <p class="service-feature-desc">Need it fast? Our express delivery service gets your laundry back to you in record time. Whether it's a last-minute meeting or weekend plans, we've got the speed you need.</p>
+                    <ul class="service-feature-list">
+                        <li>Express 2-hour delivery</li>
+                        <li>Real-time tracking</li>
+                        <li>Nationwide coverage</li>
+                        <li>Dedicated delivery team</li>
+                    </ul>
+                </div>
+                <div class="service-feature-image">
+                    <div class="delivery-animation-container">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Fast delivery service" loading="lazy">
+                        <div class="delivery-overlay">
+                            <div class="bike-marker">
+                                <svg viewBox="0 0 24 24" fill="var(--primary)">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deep Cleaning -->
+            <div class="service-feature-block reveal" data-delay="200">
+                <div class="service-feature-content">
+                    <div class="service-feature-icon deep-clean-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-feature-title">Deep Cleaning — Homes & Offices</h3>
+                    <p class="service-feature-desc">Transform your living and working spaces with our professional deep cleaning service. We tackle grime, dust, and buildup that regular cleaning misses.</p>
+                    <ul class="service-feature-list">
+                        <li>Residential deep cleaning</li>
+                        <li>Office & commercial spaces</li>
+                        <li>Post-construction cleaning</li>
+                        <li>Move-in/move-out cleaning</li>
+                    </ul>
+                </div>
+                <div class="service-feature-image before-after">
+                    <div class="before-after-slider">
+                        <div class="before-image">
+                            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&q=80" alt="Dirty office space before cleaning" loading="lazy">
+                            <span class="label">Before</span>
+                        </div>
+                        <div class="after-image">
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=80" alt="Clean office space after cleaning" loading="lazy">
+                            <span class="label">After</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cleaning Equipment & Products -->
+            <div class="products-section reveal" data-delay="300">
+                <div class="section-header">
+                    <h3 class="section-title">Cleaning Products & Equipment</h3>
+                    <p class="section-desc">Professional-grade supplies for homes and businesses</p>
+                </div>
+
+                <div class="cleaning-slideshow">
+                    <div class="slideshow-container">
+                        <div class="slideshow-slide active" data-index="0">
+                            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1000&q=80" alt="Premium mops and floor cleaning equipment">
+                            <div class="slideshow-overlay">
+                                <h4>Premium Mops & Floor Care</h4>
+                                <p>Heavy-duty commercial mops for every surface</p>
+                            </div>
+                        </div>
+                        <div class="slideshow-slide" data-index="1">
+                            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1000&q=80" alt="Cleaning detergents and chemicals">
+                            <div class="slideshow-overlay">
+                                <h4>Industrial Cleaners & Detergents</h4>
+                                <p>Powerful formulas for tough stains</p>
+                            </div>
+                        </div>
+                        <div class="slideshow-slide" data-index="2">
+                            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1000&q=80" alt="Cleaning brushes and tools">
+                            <div class="slideshow-overlay">
+                                <h4>Brushes & Sanitation Tools</h4>
+                                <p>Toilet brushes, scrubbers & more</p>
+                            </div>
+                        </div>
+                        <div class="slideshow-slide" data-index="3">
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1000&q=80" alt="Premium towels and linens">
+                            <div class="slideshow-overlay">
+                                <h4>Premium Towels & Linens</h4>
+                                <p>Hotel-quality towels for homes & businesses</p>
+                            </div>
+                        </div>
+                        <div class="slideshow-slide" data-index="4">
+                            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1000&q=80" alt="Complete cleaning kits and equipment sets">
+                            <div class="slideshow-overlay">
+                                <h4>Complete Cleaning Kits</h4>
+                                <p>All-in-one equipment sets for professionals</p>
+                            </div>
+                        </div>
+                        <div class="slideshow-slide" data-index="5">
+                            <img src="https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?w=1000&q=80" alt="Hypo and disinfectants">
+                            <div class="slideshow-overlay">
+                                <h4>Disinfectants & Hypo Solutions</h4>
+                                <p>Kills 99.9% of germs and bacteria</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slideshow-dots">
+                        <span class="slideshow-dot active" data-index="0"></span>
+                        <span class="slideshow-dot" data-index="1"></span>
+                        <span class="slideshow-dot" data-index="2"></span>
+                        <span class="slideshow-dot" data-index="3"></span>
+                        <span class="slideshow-dot" data-index="4"></span>
+                        <span class="slideshow-dot" data-index="5"></span>
+                    </div>
+                    <div class="slideshow-thumbnails">
+                        <div class="slideshow-thumb active" data-index="0">
+                            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=200&q=80" alt="Mops">
+                        </div>
+                        <div class="slideshow-thumb" data-index="1">
+                            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200&q=80" alt="Detergents">
+                        </div>
+                        <div class="slideshow-thumb" data-index="2">
+                            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=200&q=80" alt="Brushes">
+                        </div>
+                        <div class="slideshow-thumb" data-index="3">
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&q=80" alt="Towels">
+                        </div>
+                        <div class="slideshow-thumb" data-index="4">
+                            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=200&q=80" alt="Kits">
+                        </div>
+                        <div class="slideshow-thumb" data-index="5">
+                            <img src="https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?w=200&q=80" alt="Disinfectants">
+                        </div>
+                    </div>
+                </div>
+
+                <p class="products-note">Contact us for bulk orders and business supplies.</p>
+            </div>
+
+            <!-- Express Delivery Banner -->
+            <div class="express-banner reveal" data-delay="400">
+                <div class="express-banner-content">
+                    <h3>Express Delivery Available 24/7</h3>
+                    <p>Urgent orders? We deliver fast — even on weekends and holidays.</p>
+                </div>
+                <a href="https://wa.me/2347080024608" class="btn btn-primary" target="_blank">
+                    Order on WhatsApp
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.789l4.89-1.629A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.137 0-4.146-.671-5.803-1.811l-.416-.279-2.738.914.74-2.624-.305-.435A9.928 9.928 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <div class="about-image-main">
+                        <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=800&q=80" alt="Professional laundry service" loading="lazy">
+                    </div>
+                    <div class="about-float about-float-1">
+                        <div class="float-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <div class="float-text">
+                            <h4>Response Time</h4>
+                            <p>2 Hours</p>
+                        </div>
+                    </div>
+                    <div class="about-float about-float-2">
+                        <div class="float-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <path d="M22 4L12 14.01l-3-3"/>
+                            </svg>
+                        </div>
+                        <div class="float-text">
+                            <h4>Satisfaction</h4>
+                            <p>99.8%</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-content reveal">
+                    <span class="section-label">Our Story</span>
+                    <h2 class="section-title">Bringing Nigerian Excellence to Laundry Care</h2>
+                    <p class="about-text">
+                        Founded in Ibadan in 2023 with a simple mission: to provide world-class laundry services with genuine Nigerian warmth. What started as a small family operation has grown into Nigeria's most trusted laundry brand, serving over 200 returning customers across the nation.
+                    </p>
+                    <p class="about-text">
+                        We combine cutting-edge cleaning technology with time-honored attention to detail. Every garment is treated like it belongs to our own family. That's the Sleekmen promise — premium quality, affordable prices, and service that makes you smile.
+                    </p>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="3">0</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="200" data-suffix="+">0</div>
+                            <div class="stat-label">Happy Clients</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="500" data-suffix="+">0</div>
+                            <div class="stat-label">Items Cleaned</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section process" id="process">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">How It Works</span>
+                <h2 class="section-title">Simple, Seamless, Sleek</h2>
+                <p class="section-desc">Our streamlined process makes laundry day effortless. From pickup to delivery, we handle every step with precision.</p>
+            </div>
+            <div class="process-timeline">
+                <div class="process-line-progress" id="processProgress"></div>
+                <div class="process-step" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="1" y="3" width="15" height="13"/>
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                            <circle cx="5.5" cy="18.5" r="2.5"/>
+                            <circle cx="18.5" cy="18.5" r="2.5"/>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Book a Pickup</h3>
+                    <p class="step-desc">Schedule online or via WhatsApp. We'll collect your laundry at your preferred time.</p>
+                </div>
+                <div class="process-step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <path d="M14 2v6h6"/>
+                            <path d="M16 13H8"/>
+                            <path d="M16 17H8"/>
+                            <path d="M10 9H8"/>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">We Sort & Clean</h3>
+                    <p class="step-desc">Our experts inspect, sort, and clean each item with appropriate care and products.</p>
+                </div>
+                <div class="process-step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Quality Check</h3>
+                    <p class="step-desc">Every garment passes through our rigorous quality control before final packaging.</p>
+                </div>
+                <div class="process-step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                            <path d="M22 4L12 14.01l-3-3"/>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Fast Delivery</h3>
+                    <p class="step-desc">Receive your fresh, neatly packaged laundry delivered to your doorstep.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Testimonials</span>
+                <h2 class="section-title">Loved by Nigerians</h2>
+                <p class="section-desc">Don't just take our word for it. Here's what our customers have to say about their Sleekmen experience.</p>
+            </div>
+            <div class="testimonial-container reveal">
+                <div class="testimonial-slide active">
+                    <div class="testimonial-quote">
+                        <span class="quote-mark">"</span>
+                        <p class="quote-text">Sleekmen transformed my wedding dress back to its original brilliance. Their attention to detail and gentle care made all the difference. Now my daughter will wear it for her wedding!</p>
+                        <div class="quote-author">
+                            <div class="author-avatar">
+                                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&h=200&fit=crop" alt="Amara Diallo">
+                            </div>
+                            <div class="author-info">
+                                <h4>Amara Diallo</h4>
+                                <p>Entrepreneur, Lagos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <div class="testimonial-quote">
+                        <span class="quote-mark">"</span>
+                        <p class="quote-text">As a hotel manager, I needed a reliable commercial laundry partner. Sleekmen handles all our linens with exceptional consistency. 50 rooms, always pristine. Highly recommend!</p>
+                        <div class="quote-author">
+                            <div class="author-avatar">
+                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop" alt="Chukwuemeka Obi">
+                            </div>
+                            <div class="author-info">
+                                <h4>Chukwuemeka Obi</h4>
+                                <p>Hotel Manager, Abuja</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <div class="testimonial-quote">
+                        <span class="quote-mark">"</span>
+                        <p class="quote-text">The express service saved me multiple times before important meetings. Clean, pressed suit delivered in 4 hours? That's pure magic. Sleekmen is my secret weapon for looking sharp.</p>
+                        <div class="quote-author">
+                            <div class="author-avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop" alt="Tunde Bakare">
+                            </div>
+                            <div class="author-info">
+                                <h4>Tunde Bakare</h4>
+                                <p>Executive, Port Harcourt</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-dots" id="testimonialDots">
+                    <span class="dot active" data-index="0"></span>
+                    <span class="dot" data-index="1"></span>
+                    <span class="dot" data-index="2"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section pricing-page" id="pricing">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Our Pricing</span>
+                <h2 class="section-title">Transparent Pricing</h2>
+                <p class="section-desc">Clear pricing for all laundry services. Search for items or browse by category.</p>
+            </div>
+
+            <div class="pricing-search-box reveal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input type="text" id="pricingSearch" placeholder="Search items (e.g., suit, dress, bedsheet...)">
+            </div>
+
+            <div class="pricing-tabs reveal">
+                <button class="tab-btn active" data-tab="men">Men</button>
+                <button class="tab-btn" data-tab="women">Women</button>
+                <button class="tab-btn" data-tab="kids">Kids</button>
+                <button class="tab-btn" data-tab="household">Household</button>
+            </div>
+
+            <div class="pricing-content">
+                <div class="pricing-category active" data-category="men">
+                    <div class="pricing-table">
+                        <div class="table-header"><span>Item</span><span>Price (₦)</span></div>
+                        <div class="table-row"><span class="item-name">Academic gown</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Agbada 3pc (lace)</span><span class="item-price">1,850</span></div>
+                        <div class="table-row"><span class="item-name">Agbada 3pcs (cotton)</span><span class="item-price">2,000</span></div>
+                        <div class="table-row"><span class="item-name">Agbada Only</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Arab wear (Jalamia)</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Aso-oke 2pc</span><span class="item-price">1,500</span></div>
+                        <div class="table-row"><span class="item-name">Aso-oke 3pc</span><span class="item-price">2,000</span></div>
+                        <div class="table-row"><span class="item-name">Baseball cap</span><span class="item-price">300</span></div>
+                        <div class="table-row"><span class="item-name">Bathrobe</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Blazer/Suit Jacket</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Boxers</span><span class="item-price">300</span></div>
+                        <div class="table-row"><span class="item-name">Buba and sokoto Ankara</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Cardigan/Sweater</span><span class="item-price">600</span></div>
+                        <div class="table-row"><span class="item-name">Coloured shirt</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Hat</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Hoodie</span><span class="item-price">600</span></div>
+                        <div class="table-row"><span class="item-name">Ironing Only</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Jacket (Jean)</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Jacket (leather)</span><span class="item-price">3,500</span></div>
+                        <div class="table-row"><span class="item-name">Jean trousers</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Kaftan/Native</span><span class="item-price">1,200</span></div>
+                        <div class="table-row"><span class="item-name">Lab coat</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Long coat</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Plain trousers</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Pyjamas</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Safari suit</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Shirt</span><span class="item-price">700</span></div>
+                        <div class="table-row"><span class="item-name">Shirt (Luxury)</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Shirt (White)</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Shorts</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Singlet</span><span class="item-price">400</span></div>
+                        <div class="table-row"><span class="item-name">Socks</span><span class="item-price">200</span></div>
+                        <div class="table-row"><span class="item-name">Suit 2 piece</span><span class="item-price">2,100</span></div>
+                        <div class="table-row"><span class="item-name">Suit 3 pcs</span><span class="item-price">2,800</span></div>
+                        <div class="table-row"><span class="item-name">T-shirt</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Towel (coloured)</span><span class="item-price">850</span></div>
+                        <div class="table-row"><span class="item-name">Towel (white)</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Trousers</span><span class="item-price">600</span></div>
+                        <div class="table-row"><span class="item-name">White shirt</span><span class="item-price">800</span></div>
+                    </div>
+                </div>
+
+                <div class="pricing-category" data-category="women">
+                    <div class="pricing-table">
+                        <div class="table-header"><span>Item</span><span>Price (₦)</span></div>
+                        <div class="table-row"><span class="item-name">Blouse</span><span class="item-price">600</span></div>
+                        <div class="table-row"><span class="item-name">Blouse (beaded)</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">BouBou</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Bridal gown (beaded)</span><span class="item-price">1,600</span></div>
+                        <div class="table-row"><span class="item-name">Bridal gown (plain)</span><span class="item-price">1,200</span></div>
+                        <div class="table-row"><span class="item-name">Camisole</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Cardigan</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Dinner gown (beaded)</span><span class="item-price">1,500</span></div>
+                        <div class="table-row"><span class="item-name">Dinner gown (plain)</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Dress</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Evening dress</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Gele</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">George</span><span class="item-price">1,200</span></div>
+                        <div class="table-row"><span class="item-name">Hijab</span><span class="item-price">700</span></div>
+                        <div class="table-row"><span class="item-name">Iro, buba & ipele</span><span class="item-price">1,100</span></div>
+                        <div class="table-row"><span class="item-name">Iro and buba Ankara (plain)</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Jumpsuit</span><span class="item-price">1,100</span></div>
+                        <div class="table-row"><span class="item-name">Lingerie 1-2pc</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Long coat</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Native skirt and blouse (Ankara)</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Pajamas complete</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Short dress</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Shorts</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Skirt (jeans)</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Skirt (normal plain)</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Skirt & Blouse</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Suits 2pc (skirt/trouser)</span><span class="item-price">1,600</span></div>
+                        <div class="table-row"><span class="item-name">T-shirt</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Trousers</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Wedding gown/dress</span><span class="item-price">6,000</span></div>
+                    </div>
+                </div>
+
+                <div class="pricing-category" data-category="kids">
+                    <div class="pricing-table">
+                        <div class="table-header"><span>Item</span><span>Price (₦)</span></div>
+                        <div class="table-row"><span class="item-name">Agbada 3pc</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Aso oke complete</span><span class="item-price">900</span></div>
+                        <div class="table-row"><span class="item-name">Bathrobe</span><span class="item-price">300</span></div>
+                        <div class="table-row"><span class="item-name">Blouse</span><span class="item-price">300</span></div>
+                        <div class="table-row"><span class="item-name">Boxers</span><span class="item-price">200</span></div>
+                        <div class="table-row"><span class="item-name">Coat</span><span class="item-price">700</span></div>
+                        <div class="table-row"><span class="item-name">Dress</span><span class="item-price">400</span></div>
+                        <div class="table-row"><span class="item-name">Gown</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Hijab</span><span class="item-price">300</span></div>
+                        <div class="table-row"><span class="item-name">Iro and buba</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Jacket/blazer</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Jeans (Top)</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Jeans (Trouser)</span><span class="item-price">300</span></div>
+                        <div class="table-row"><span class="item-name">Jumpsuit</span><span class="item-price">400</span></div>
+                        <div class="table-row"><span class="item-name">Kaftan</span><span class="item-price">400</span></div>
+                        <div class="table-row"><span class="item-name">Overall</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Shirt</span><span class="item-price">400</span></div>
+                        <div class="table-row"><span class="item-name">Singlet</span><span class="item-price">200</span></div>
+                        <div class="table-row"><span class="item-name">Skirt</span><span class="item-price">300</span></div>
+                        <div class="table-row"><span class="item-name">Skirt & Blouse</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Suit 2pc</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Suit 3pc</span><span class="item-price">1,500</span></div>
+                        <div class="table-row"><span class="item-name">T-shirt</span><span class="item-price">350</span></div>
+                        <div class="table-row"><span class="item-name">Trouser</span><span class="item-price">400</span></div>
+                    </div>
+                </div>
+
+                <div class="pricing-category" data-category="household">
+                    <div class="pricing-table">
+                        <div class="table-header"><span>Item</span><span>Price (₦)</span></div>
+                        <div class="table-row"><span class="item-name">Apron</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Bathrobe</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Bed Sheet (coloured)</span><span class="item-price">700</span></div>
+                        <div class="table-row"><span class="item-name">Bed sheet (white)</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Bedsheet (Large)</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Bedsheet (Medium)</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Bedsheet (Small)</span><span class="item-price">600</span></div>
+                        <div class="table-row"><span class="item-name">Blanket</span><span class="item-price">1,500</span></div>
+                        <div class="table-row"><span class="item-name">Curtain (Large)</span><span class="item-price">1,500</span></div>
+                        <div class="table-row"><span class="item-name">Curtain (Medium)</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Curtain blind</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Duvet (luxury)</span><span class="item-price">3,000</span></div>
+                        <div class="table-row"><span class="item-name">Duvet (Medium)</span><span class="item-price">2,500</span></div>
+                        <div class="table-row"><span class="item-name">Duvet cover</span><span class="item-price">1,000</span></div>
+                        <div class="table-row"><span class="item-name">Hand towel</span><span class="item-price">200</span></div>
+                        <div class="table-row"><span class="item-name">Napkins</span><span class="item-price">200</span></div>
+                        <div class="table-row"><span class="item-name">Pillow</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Pillowcase</span><span class="item-price">200</span></div>
+                        <div class="table-row"><span class="item-name">Table cloth (Large)</span><span class="item-price">500</span></div>
+                        <div class="table-row"><span class="item-name">Table cloth (Medium)</span><span class="item-price">300</span></div>
+                        <div class="table-row"><span class="item-name">Towel (Large)</span><span class="item-price">800</span></div>
+                        <div class="table-row"><span class="item-name">Towel (Small)</span><span class="item-price">600</span></div>
+                        <div class="table-row"><span class="item-name">Towel (XL)</span><span class="item-price">1,000</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Contact Section -->
+    <section class="section cta" id="contact">
+        <div class="container">
+            <div class="cta-grid">
+                <div class="cta-content reveal">
+                    <span class="section-label">Get In Touch</span>
+                    <h2>Ready for Laundry Day?</h2>
+                    <p>Book your first pickup today and experience the Sleekmen difference. Premium care, transparent pricing, and genuine Nigerian hospitality.</p>
+                    <div class="cta-features">
+                        <div class="cta-feature">
+                            <div class="cta-feature-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Call Us</h4>
+                                <p>07080024608 / 08027766868</p>
+                            </div>
+                        </div>
+                        <div class="cta-feature">
+                            <div class="cta-feature-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <path d="M22 6l-10 7L2 6"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Email Us</h4>
+                                <p>info@sleekmenlaundry.com.ng</p>
+                            </div>
+                        </div>
+                        <div class="cta-feature">
+                            <div class="cta-feature-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Visit Us</h4>
+                                <p>Ibadan, Nigeria</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/2347080024608" class="whatsapp-btn" target="_blank">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.75.75 0 00.917.918l4.472-1.508A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/>
+                        </svg>
+                        Chat on WhatsApp
+                    </a>
+                    <div class="social-links" style="margin-top: 20px;">
+                        <a href="https://instagram.com/sleekmenlaundry" target="_blank" class="social-link" aria-label="Instagram">
+                            <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" style="width:20px;height:20px;">
+                        </a>
+                        <a href="mailto:info@sleekmenlaundry.com.ng" class="social-link" aria-label="Email">
+                            <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email" style="width:20px;height:20px;">
+                        </a>
+                        <a href="https://wa.me/2347080024608" target="_blank" class="social-link" aria-label="WhatsApp">
+                            <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" style="width:20px;height:20px;">
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form reveal">
+                    <h3 class="form-title">Book a Pickup</h3>
+                    <p class="form-subtitle">Fill the form and we'll be at your doorstep within 2 hours</p>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Type</label>
+                            <select id="service" name="service" required>
+                                <option value="">Select a service</option>
+                                <option value="essential">Essential Laundry - ₦2,500</option>
+                                <option value="premium">Premium Care - ₦4,500</option>
+                                <option value="express">Express (4 Hours) - ₦3,500</option>
+                                <option value="dry-cleaning">Dry Cleaning - From ₦5,000</option>
+                                <option value="commercial">Commercial - Contact for Pricing</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Pickup Address</label>
+                            <input type="text" id="address" name="address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="notes">Special Instructions (Optional)</label>
+                            <textarea id="notes" name="notes" placeholder="Any special care instructions or notes..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <span>Book Pickup</span>
+                            <svg viewBox="0 0 24 24">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-pattern"></div>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">
+                            <img src="logo.jpeg" alt="Sleekmen Laundry Logo">
+                        </div>
+                        <span class="logo-text">Sleekmen<span>Laundry</span></span>
+                    </a>
+                    <p>Nigeria's premier laundry and dry cleaning service. Bringing world-class care to your doorstep with genuine Nigerian warmth.</p>
+                    <div class="social-links">
+                        <a href="https://instagram.com/sleekmenlaundry" class="social-link" aria-label="Instagram" target="_blank">
+                            <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" style="width:20px;height:20px;">
+                        </a>
+                        <a href="mailto:info@sleekmenlaundry.com.ng" class="social-link" aria-label="Email">
+                            <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email" style="width:20px;height:20px;">
+                        </a>
+                        <a href="https://wa.me/2347080024608" class="social-link" aria-label="WhatsApp" target="_blank">
+                            <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" style="width:20px;height:20px;">
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Express Laundry</a></li>
+                        <li><a href="#">Dry Cleaning</a></li>
+                        <li><a href="#">Commercial</a></li>
+                        <li><a href="#">Leather Care</a></li>
+                        <li><a href="#">Wedding Dress</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links">
+                        <li>07080024608</li>
+                        <li>08027766868</li>
+                        <li style="margin-top: 8px;">info@sleekmenlaundry.com.ng</li>
+                        <li style="margin-top: 8px;">Ibadan, Nigeria</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Operating Hours</h4>
+                    <ul class="footer-links footer-hours">
+                        <li><span>Monday - Friday</span><span>7AM - 9PM</span></li>
+                        <li><span>Saturday</span><span>8AM - 8PM</span></li>
+                        <li><span>Sunday</span><span>9AM - 6PM</span></li>
+                        <li><span>Express Delivery</span><span>24/7</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 SleekmenLaundry Services. All rights reserved. Made with
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#EF4444" style="display: inline; vertical-align: middle;">
+                        <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                    </svg> in Nigeria
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation scroll effect
+        const nav = document.getElementById('nav');
+        const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            // Update active nav link
+            const sections = document.querySelectorAll('section[id]');
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Hero Carousel
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        const carouselDots = document.querySelectorAll('.carousel-dot');
+        let currentHeroSlide = 0;
+        let heroCarouselInterval;
+
+        function showHeroSlide(index) {
+            heroSlides.forEach(slide => slide.classList.remove('active'));
+            carouselDots.forEach(dot => dot.classList.remove('active'));
+            heroSlides[index].classList.add('active');
+            carouselDots[index].classList.add('active');
+            currentHeroSlide = index;
+        }
+
+        function nextHeroSlide() {
+            const next = (currentHeroSlide + 1) % heroSlides.length;
+            showHeroSlide(next);
+        }
+
+        function startHeroCarousel() {
+            heroCarouselInterval = setInterval(nextHeroSlide, 5000);
+        }
+
+        function stopHeroCarousel() {
+            clearInterval(heroCarouselInterval);
+        }
+
+        carouselDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                stopHeroCarousel();
+                showHeroSlide(parseInt(dot.dataset.index));
+                startHeroCarousel();
+            });
+        });
+
+        startHeroCarousel();
+
+        // Cleaning Products Slideshow
+        const cleaningSlides = document.querySelectorAll('.slideshow-slide');
+        const slideshowDots = document.querySelectorAll('.slideshow-dot');
+        const slideshowThumbs = document.querySelectorAll('.slideshow-thumb');
+        let currentSlideshow = 0;
+        let slideshowInterval;
+
+        function showSlideshow(index) {
+            cleaningSlides.forEach(slide => slide.classList.remove('active'));
+            slideshowDots.forEach(dot => dot.classList.remove('active'));
+            slideshowThumbs.forEach(thumb => thumb.classList.remove('active'));
+            
+            cleaningSlides[index].classList.add('active');
+            slideshowDots[index].classList.add('active');
+            slideshowThumbs[index].classList.add('active');
+            currentSlideshow = index;
+        }
+
+        function nextSlideshow() {
+            const next = (currentSlideshow + 1) % cleaningSlides.length;
+            showSlideshow(next);
+        }
+
+        function startSlideshow() {
+            slideshowInterval = setInterval(nextSlideshow, 4000);
+        }
+
+        function stopSlideshow() {
+            clearInterval(slideshowInterval);
+        }
+
+        slideshowDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                stopSlideshow();
+                showSlideshow(parseInt(dot.dataset.index));
+                startSlideshow();
+            });
+        });
+
+        slideshowThumbs.forEach(thumb => {
+            thumb.addEventListener('click', () => {
+                stopSlideshow();
+                showSlideshow(parseInt(thumb.dataset.index));
+                startSlideshow();
+            });
+        });
+
+        startSlideshow();
+
+        // Mobile menu
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileClose = document.getElementById('mobileClose');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-links a');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('open');
+            mobileOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        mobileToggle.addEventListener('click', openMobileMenu);
+        mobileClose.addEventListener('click', closeMobileMenu);
+        mobileOverlay.addEventListener('click', closeMobileMenu);
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Generate bubbles
+        const bubblesContainer = document.querySelector('.hero-slide[data-type="bubbles"] .bubbles');
+        
+        function createBubble() {
+            if (!bubblesContainer) return;
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            
+            const size = Math.random() * 50 + 10;
+            const left = Math.random() * 100;
+            const duration = Math.random() * 10 + 8;
+            const delay = Math.random() * 5;
+            
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${left}%`;
+            bubble.style.animationDuration = `${duration}s`;
+            bubble.style.animationDelay = `${delay}s`;
+            
+            bubblesContainer.appendChild(bubble);
+
+            setTimeout(() => {
+                bubble.remove();
+            }, (duration + delay) * 1000);
+        }
+
+        // Create initial bubbles
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createBubble, i * 300);
+        }
+
+        // Continue creating bubbles
+        setInterval(createBubble, 1000);
+
+        // Scroll reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Handle staggered animations for cards
+                    const delay = entry.target.dataset.delay || 0;
+                    setTimeout(() => {
+                        entry.target.style.transition = `all 0.6s ease ${delay}ms`;
+                    }, 100);
+                }
+            });
+        }, observerOptions);
+
+        // Observe reveal elements
+        document.querySelectorAll('.reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Observe service cards
+        document.querySelectorAll('.service-card').forEach((card, index) => {
+            const cardObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = card.dataset.delay || index * 100;
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, delay);
+                    }
+                });
+            }, observerOptions);
+            cardObserver.observe(card);
+        });
+
+        // Observe pricing cards
+        document.querySelectorAll('.pricing-card').forEach((card, index) => {
+            const cardObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = card.dataset.delay || index * 100;
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, delay);
+                    }
+                });
+            }, observerOptions);
+            cardObserver.observe(card);
+        });
+
+        // Process step animations
+        const processSteps = document.querySelectorAll('.process-step');
+        const processProgress = document.getElementById('processProgress');
+
+        const processObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    processSteps.forEach((step, index) => {
+                        setTimeout(() => {
+                            step.classList.add('visible');
+                        }, index * 200);
+                    });
+                    
+                    // Animate progress line
+                    setTimeout(() => {
+                        processProgress.style.width = '80%';
+                    }, 300);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        processObserver.observe(document.querySelector('.process-timeline'));
+
+        // Animate process steps on scroll
+        processSteps.forEach(step => {
+            const stepObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            stepObserver.observe(step);
+        });
+
+        // Counter animation
+        const statNumbers = document.querySelectorAll('.stat-number');
+        
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.count);
+                    const suffix = el.dataset.suffix || '';
+                    const duration = 2000;
+                    const start = 0;
+                    const startTime = performance.now();
+
+                    function updateCounter(currentTime) {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        
+                        // Easing function
+                        const easeOut = 1 - Math.pow(1 - progress, 3);
+                        const current = Math.floor(start + (target - start) * easeOut);
+                        
+                        el.textContent = current.toLocaleString() + suffix;
+                        
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCounter);
+                        }
+                    }
+
+                    requestAnimationFrame(updateCounter);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statNumbers.forEach(el => counterObserver.observe(el));
+
+        // Gallery Filter Functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+
+                // Filter items
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.classList.remove('hidden');
+                        item.style.animation = 'fadeIn 0.5s ease forwards';
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Before/After Comparison Slider
+        document.querySelectorAll('.comparison-slider').forEach(slider => {
+            const afterImage = slider.querySelector('.comparison-image.after');
+            const handle = slider.querySelector('.comparison-handle');
+            let isDragging = false;
+
+            function updateSlider(clientX) {
+                const rect = slider.getBoundingClientRect();
+                const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
+                const percentage = (x / rect.width) * 100;
+
+                afterImage.style.clipPath = `polygon(0 0, ${percentage}% 0, ${percentage}% 100%, 0 100%)`;
+                handle.style.left = `${percentage}%`;
+            }
+
+            slider.addEventListener('mousedown', () => { isDragging = true; });
+            slider.addEventListener('touchstart', () => { isDragging = true; });
+
+            slider.addEventListener('mouseup', () => { isDragging = false; });
+            slider.addEventListener('mouseleave', () => { isDragging = false; });
+            slider.addEventListener('touchend', () => { isDragging = false; });
+
+            slider.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                e.preventDefault();
+                updateSlider(e.clientX);
+            });
+
+            slider.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                updateSlider(e.touches[0].clientX);
+            });
+
+            // Click to jump to position
+            slider.addEventListener('click', (e) => {
+                updateSlider(e.clientX);
+            });
+        });
+
+        // Testimonial carousel
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        let testimonialInterval;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            const next = (currentSlide + 1) % slides.length;
+            showSlide(next);
+        }
+
+        function startCarousel() {
+            testimonialInterval = setInterval(nextSlide, 5000);
+        }
+
+        function stopCarousel() {
+            clearInterval(testimonialInterval);
+        }
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                stopCarousel();
+                showSlide(parseInt(dot.dataset.index));
+                startCarousel();
+            });
+        });
+
+        const testimonialContainer = document.querySelector('.testimonial-container');
+        testimonialContainer.addEventListener('mouseenter', stopCarousel);
+        testimonialContainer.addEventListener('mouseleave', startCarousel);
+
+        startCarousel();
+
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const submitBtn = contactForm.querySelector('.submit-btn');
+            const originalContent = submitBtn.innerHTML;
+            
+            // Show loading state
+            submitBtn.innerHTML = `
+                <svg class="spinner" viewBox="0 0 24 24" style="animation: spin 1s linear infinite;">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none" opacity="0.25"/>
+                    <path d="M12 2a10 10 0 019.95 9" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </svg>
+                <span>Processing...</span>
+            `;
+            submitBtn.disabled = true;
+            
+            // Simulate submission
+            setTimeout(() => {
+                submitBtn.innerHTML = `
+                    <svg viewBox="0 0 24 24" style="stroke: #10B981;">
+                        <path d="M20 6L9 17l-5-5"/>
+                    </svg>
+                    <span style="color: #10B981;">Booking Confirmed!</span>
+                `;
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalContent;
+                    submitBtn.disabled = false;
+                    contactForm.reset();
+                }, 3000);
+            }, 2000);
+        });
+
+        // Add spinner animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for hero
+        const hero = document.getElementById('hero');
+        
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            if (scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        // Service card ripple effect
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const ripple = document.createElement('div');
+                ripple.style.cssText = `
+                    position: absolute;
+                    background: rgba(30, 64, 175, 0.2);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s ease-out;
+                    pointer-events: none;
+                    left: ${x}px;
+                    top: ${y}px;
+                    width: 100px;
+                    height: 100px;
+                    margin-left: -50px;
+                    margin-top: -50px;
+                `;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add ripple animation
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(rippleStyle);
+
+        // Initialize all process steps as not visible initially
+        processSteps.forEach(step => {
+            step.classList.remove('visible');
+        });
+
+        // Pricing Tab Functionality
+        const pricingTabs = document.querySelectorAll('.pricing-tabs .tab-btn');
+        const pricingCategories = document.querySelectorAll('.pricing-category');
+        const pricingSearch = document.getElementById('pricingSearch');
+
+        pricingTabs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                pricingTabs.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const category = btn.dataset.tab;
+                pricingCategories.forEach(cat => {
+                    cat.classList.remove('active');
+                    if (cat.dataset.category === category) {
+                        cat.classList.add('active');
+                    }
+                });
+                
+                if (pricingSearch) {
+                    filterPricingItems(pricingSearch.value);
+                }
+            });
+        });
+
+        function filterPricingItems(searchTerm) {
+            const activeCategory = document.querySelector('.pricing-category.active');
+            if (!activeCategory) return;
+            
+            const rows = activeCategory.querySelectorAll('.table-row');
+            
+            rows.forEach(row => {
+                const itemName = row.querySelector('.item-name').textContent.toLowerCase();
+                if (itemName.includes(searchTerm.toLowerCase())) {
+                    row.style.display = 'grid';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        if (pricingSearch) {
+            pricingSearch.addEventListener('input', (e) => {
+                filterPricingItems(e.target.value);
+            });
+        }
+    </script>
+</body>
+</html>
